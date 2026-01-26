@@ -1,142 +1,179 @@
-buildscript {
-    repositories {
-        maven { url = 'https://files.minecraftforge.net/maven' }
-		maven { url = 'https://maven.parchmentmc.org' }
-		maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        jcenter()
-        mavenCentral()
-    }
-    dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-		classpath group: 'org.spongepowered', name: 'mixingradle', version: '0.7-SNAPSHOT'
-		classpath 'org.parchmentmc:librarian:1.+'
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.neoforged.gradle.userdev' version '7.0.171'
+}
+
+version = minecraft_version + "-" + mod_version + "-" + tag_lanzador
+group = modid
+
+base {
+    archivesName = filename
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'org.parchmentmc.librarian.forgegradle'
-apply plugin: 'org.spongepowered.mixin'
-apply plugin: 'eclipse'
-
-archivesBaseName = "${fileName}-${mcVersion}"
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(project.properties.javaVersion)
 
 minecraft {
-    mappings channel: 'parchment', version: project.properties.parchmentVersion
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
-    runs {
-        client = {
-            properties 'forge.logging.markers': ''
-            properties 'forge.logging.console.level': 'debug'
-			arg project.mixin.toBoolean() ? "-mixin.config=${modid}.mixins.json" : ""
-            workingDirectory project.file('run')
-            mods { "${modid}" { source sourceSets.main } }
-        }
-        server = {
-            properties 'forge.logging.markers': ''
-            properties 'forge.logging.console.level': 'debug'
-			arg project.mixin.toBoolean() ? "-mixin.config=${modid}.mixins.json" : ""
-            workingDirectory project.file('run')
-            mods { "${modid}" { source sourceSets.main } }
-        }
-		data = {
-            property 'forge.logging.markers', ''
-            property 'forge.logging.console.level', 'debug'
-            args '--mod', modid, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
-			workingDirectory project.file('run')
-			mods { "${modid}" { source sourceSets.main } }
-		}
+    accessTransformers {
+        file('src/main/resources/META-INF/accesstransformer.cfg')
+    }
+}
+
+runs {
+    configureEach {
+        workingDirectory project.file('run')
+        
+        systemProperty 'forge.logging.markers', 'REGISTRIES'
+        systemProperty 'forge.logging.console.level', 'debug'
+        
+        modSource sourceSets.main
+    }
+
+    client {
+        systemProperty 'forge.enabledGameTestNamespaces', modid
+    }
+
+    server {
+        systemProperty 'forge.enabledGameTestNamespaces', modid
+        programArgument '--nogui'
+    }
+
+    gameTestServer {
+        systemProperty 'forge.enabledGameTestNamespaces', modid
+    }
+
+    data {
+        workingDirectory project.file('run-data')
+        
+        programArguments.addAll '--mod', modid, 
+                                '--all', 
+                                '--output', file('src/generated/resources/').getAbsolutePath(), 
+                                '--existing', file('src/main/resources/').getAbsolutePath()
     }
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-    maven { // JEI
-        url "https://dvs1.progwml6.com/files/maven"
+    mavenCentral()
+    
+    maven {
+        name = "Curse Maven"
+        url = "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
     }
-	maven { // CurseForge
-        url "https://www.cursemaven.com"
+    maven {
+        url = "https://maven.blamejared.com"
     }
-	maven { // Curios
-	 	url "https://maven.theillusivec4.top/"
+    maven {
+        url = "https://maven.theillusivec4.top/"
+    }
+    maven {
+		name = "TerraformersMC"
+		url = "https://maven.terraformersmc.com/"
 	}
-	maven { // The One Probe
-		url "https://maven.k-4u.nl/"
-	}
-	maven { // Patchouli
-		url "https://maven.blamejared.com"
-	}
-}
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+     maven {
+        url = 'https://maven2.bai.lol'
+        content {
+            includeGroup 'lol.bai'
+            includeGroup 'mcp.mobius.waila'
+        }
+    }
+     maven { // TOP
+        name 'tterrag maven'
+        url "https://maven.tterrag.com/"
+    }
+    maven { url "https://maven.shedaniel.me" }
+}  
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${mcVersion}-${forgeVersion}"
-	if(project.mixin.toBoolean()) annotationProcessor "org.spongepowered:mixin:${mixinVersion}:processor"
-	if(project.hasProperty('jeiVersion')) implementation fg.deobf("mezz.jei:jei-${jeiVersion}")
-	if(project.hasProperty('jadeFileId')) implementation fg.deobf("curse.maven:jade-324717:${jadeFileId}")
-	if(project.hasProperty('curiosVer'))  implementation fg.deobf("top.theillusivec4.curios:curios-forge:${curiosVer}")
-	if(project.hasProperty('topVersion')) implementation fg.deobf(project.dependencies.create("mcjty.theoneprobe:theoneprobe:${topVersion}") {
-		transitive = false
-	})
-	if(project.hasProperty('patchouliVer')) implementation fg.deobf("vazkii.patchouli:Patchouli:${patchouliVer}")
-	implementation fileTree(dir: 'libs', include: '*.jar')
+    implementation "net.neoforged:neoforge:${neo_version}"
+    
+    
+    //jei
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    implementation "curse.maven:jei-238222:${jeii_version}"
+
+    //jade
+    implementation "curse.maven:jade-324717:${jade_version}"
+
+    // Compile against the WTHIT API without bundling the overlay implementation.
+    implementation "curse.maven:wthit-forge-455982:${wthit_version}"
+
+    //theoneprobe
+    implementation "curse.maven:the-one-probe-245211:${theoneprobe_version}"
+
+    //Placebo
+    implementation "curse.maven:placebo-283644:${placebo_version}"
 }
 
-mixin {
-    if(project.mixin.toBoolean()) add sourceSets.main, "${modid}.refmap.json"
-}
-
-def resourceTargets = ['META-INF/mods.toml', 'pack.mcmeta', "${modid}.mixins.json".toString()]
-def intoTargets = ["$rootDir/out/production/resources/", "$rootDir/out/production/${project.name}.main/", "$rootDir/bin/main/"]
-def replaceProperties = [modid: modid, 
-						 version: version,
-						 displayName: spacedName, 
-						 author: author, 
-						 desc: desc,
-						 mcVersion: mcVersion, 
-						 forgeVersion: forgeVersion,
-						 mixins: mixins,
-						 clientMixins: clientMixins
-						]
-
-if(project.hasProperty('placeboDep')) replaceProperties.put 'placeboDep', placeboDep
-if(project.hasProperty('curiosVer')) replaceProperties.put 'curiosVer', curiosVer
-if(project.hasProperty('topVersion')) replaceProperties.put 'topVersion', topVersion
-if(project.hasProperty('patchouliVer')) replaceProperties.put 'patchouliVer', patchouliVer
-
-processResources {
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+        minecraft_version: minecraft_version,
+        neo_version: neo_version,
+        loader_version_range: loader_version_range,
+        modid: modid,
+        mod_license: mod_license,
+        mod_version: mod_version,
+        mod_authors: mod_authors,
+        mod_description: mod_description,
+        mod_name: spacedname,
+        jei_version: jei_version,
+        jade_version: jade_version,
+        theoneprobe_version: theoneprobe_version,
+        wthit_version: wthit_version,
+        placebo_version: placebo_version
+    ]
+    
     inputs.properties replaceProperties
-    replaceProperties.put 'project', project
-
-    filesMatching(resourceTargets) {
-        expand replaceProperties
+    
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties 
     }
+}
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            "Specification-Title"     : spacedname,
+            "Specification-Vendor"    : mod_authors,
+            "Specification-Version"   : "10",
+            "Implementation-Title"    : spacedname,
+            "Implementation-Version"  : mod_version,
+            "Implementation-Vendor"   : mod_authors,
+            "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
 
-    intoTargets.each { target ->
-        if (file(target).exists()) {
-            copy {
-                from(sourceSets.main.resources) {
-                    include resourceTargets
-                    expand replaceProperties
-                }
-                into target
-            }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
         }
     }
 }
-
-jar {
-    manifest {
-        attributes(["Specification-Title": project.fileName,
-                    "Specification-Vendor": project.author,
-                    "Specification-Version": "1.0", // We are version 1 of ourselves
-                    "Implementation-Title": project.fileName,
-                    "Implementation-Version": project.version,
-                    "Implementation-Vendor" : project.author,
-                    "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-					"MixinConfigs": project.mixin.toBoolean() ? "${modid}.mixins.json" : ""
-					])
-    }
-}
-
-jar.finalizedBy('reobfJar')

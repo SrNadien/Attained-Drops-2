@@ -1,16 +1,16 @@
-package shadows.attained.blocks;
+package nadiendev.attained.blocks;
 
 import java.util.function.Supplier;
 
 import net.minecraft.world.item.ItemStack;
-import shadows.attained.api.IAttainedType;
+import nadiendev.attained.api.IAttainedType;
 
 public class CustomBulbType implements IAttainedType {
 
-	String name;
-	int color;
-	ItemStack stack;
-	Supplier<ItemStack> resolver;
+	private final String name;
+	private final int color;
+	private ItemStack stack;
+	private final Supplier<ItemStack> resolver;
 
 	public CustomBulbType(String name, int color, Supplier<ItemStack> stackSupplier) {
 		this.name = name;
@@ -25,7 +25,10 @@ public class CustomBulbType implements IAttainedType {
 
 	@Override
 	public ItemStack getDrop() {
-		return stack == null ? stack = resolver.get() : stack;
+		if (stack == null) {
+			stack = resolver.get();
+		}
+		return stack;
 	}
 
 	@Override

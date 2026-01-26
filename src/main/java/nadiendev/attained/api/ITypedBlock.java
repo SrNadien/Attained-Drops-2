@@ -1,4 +1,4 @@
-package shadows.attained.api;
+package nadiendev.attained.api;
 
 public interface ITypedBlock {
 

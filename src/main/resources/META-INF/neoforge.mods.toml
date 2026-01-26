@@ -1,0 +1,66 @@
+modLoader="javafml" #type
+
+loaderVersion="${loader_version_range}" #type
+
+authors="${mod_authors}" #optional
+
+license="${mod_license}" #type
+
+[[mods]] #type
+
+modId="${modid}" #type
+
+version="${mod_version}" #type
+
+displayName="${mod_name}" #type
+
+description='''${mod_description}'''
+
+[[dependencies.${modid}]] #optional
+    modId="neoforge" #type
+    type="required"
+    versionRange="${neo_version}" #type
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${modid}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version}"
+    ordering="NONE"
+    side="BOTH"
+	
+[[dependencies.${modid}]]
+    modId="placebo"
+    type="required"
+    versionRange="${placebo_version}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${modid}]]
+    modId="jei"
+    type="optional"
+    versionRange="${jei_version}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${modid}]]
+    modId="jade"
+    type="optional"
+    versionRange="${jade_version}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${modid}]]
+    modId="wthit"
+    type="optional"
+    versionRange="${jade_version}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${modid}]]
+    modId="theoneprobe"
+    type="optional"
+    versionRange="${theoneprobe_version}"
+    ordering="NONE"
+    side="BOTH"

@@ -1,10 +1,10 @@
-package shadows.attained.blocks;
+package nadiendev.attained.blocks;
 
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import shadows.attained.api.IAttainedType;
+import nadiendev.attained.api.IAttainedType;
 
 public enum DefaultTypes implements IAttainedType {
 
