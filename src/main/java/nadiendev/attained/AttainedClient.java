@@ -11,12 +11,18 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import nadiendev.attained.api.ITypedBlock;
 import nadiendev.attained.api.PlantingRegistry;
 
-@EventBusSubscriber(modid = AttainedDrops.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AttainedDrops.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public class AttainedClient {
+
+	@SubscribeEvent
+	public static void clientSetup(FMLClientSetupEvent event) {
+		setupRenderLayers();
+	}
 
 	@SubscribeEvent
 	public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
@@ -60,7 +66,7 @@ public class AttainedClient {
 	}
 
 	public static void setupRenderLayers() {
-		ItemBlockRenderTypes.setRenderLayer(AttainedRegistry.PLANT.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(AttainedDrops.PLANT.get(), RenderType.cutout());
 		PlantingRegistry.SOILS.values().forEach(b -> 
 			ItemBlockRenderTypes.setRenderLayer(b, RenderType.cutout())
 		);

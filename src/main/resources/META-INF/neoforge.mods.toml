@@ -1,25 +1,21 @@
-modLoader="javafml" #type
+modLoader="javafml" 
+loaderVersion="${loader_version_range}"
 
-loaderVersion="${loader_version_range}" #type
 
-authors="${mod_authors}" #optional
 
-license="${mod_license}" #type
+license="${mod_license}" 
 
-[[mods]] #type
-
-modId="${modid}" #type
-
-version="${mod_version}" #type
-
-displayName="${mod_name}" #type
-
+[[mods]] 
+modId="${modid}" 
+version="${mod_version}" 
+displayName="${mod_name}" 
+authors="${mod_authors}" 
 description='''${mod_description}'''
 
 [[dependencies.${modid}]] #optional
-    modId="neoforge" #type
+    modId="neoforge" 
     type="required"
-    versionRange="${neo_version}" #type
+    versionRange="${neo_version}" 
     ordering="NONE"
     side="BOTH"
 
@@ -62,5 +58,12 @@ description='''${mod_description}'''
     modId="theoneprobe"
     type="optional"
     versionRange="${theoneprobe_version}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${modid}]]
+    modId="badpackets"
+    type="optional"
+    versionRange="${badpackets_version}"
     ordering="NONE"
     side="BOTH"

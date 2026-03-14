@@ -4,10 +4,10 @@ import net.minecraft.world.item.ItemStack;
 
 public interface IAttainedType {
 
-	int getColor();
+	public int getColor();
 
-	ItemStack getDrop();
+	public ItemStack getDrop();
 
-	String name();
+	public String name();
 
 }

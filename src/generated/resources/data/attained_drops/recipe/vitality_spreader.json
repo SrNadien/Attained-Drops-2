@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "E": {
+      "item": "minecraft:dirt"
+    },
+    "S": {
+      "item": "attained_drops:seed"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    " S ",
+    "DED",
+    " W "
+  ],
+  "result": {
+    "count": 1,
+    "id": "attained_drops:vitality_spreader"
+  }
+}

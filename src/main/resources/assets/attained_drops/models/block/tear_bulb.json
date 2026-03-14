@@ -1,7 +1,0 @@
-{
-	"parent": "attained_drops:block/bulb",
-	"textures": {
-		"side": "attained_drops:blocks/bulbs/side5",
-		"top": "attained_drops:blocks/bulbs/top5"
-	}
-}

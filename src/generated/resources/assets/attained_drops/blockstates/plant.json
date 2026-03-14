@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "age=0,bulbs=0": {
+      "model": "attained_drops:block/plant/0"
+    },
+    "age=0,bulbs=1": {
+      "model": "attained_drops:block/plant/0"
+    },
+    "age=0,bulbs=2": {
+      "model": "attained_drops:block/plant/0"
+    },
+    "age=0,bulbs=3": {
+      "model": "attained_drops:block/plant/0"
+    },
+    "age=0,bulbs=4": {
+      "model": "attained_drops:block/plant/0"
+    },
+    "age=1,bulbs=0": {
+      "model": "attained_drops:block/plant/1"
+    },
+    "age=1,bulbs=1": {
+      "model": "attained_drops:block/plant/1"
+    },
+    "age=1,bulbs=2": {
+      "model": "attained_drops:block/plant/1"
+    },
+    "age=1,bulbs=3": {
+      "model": "attained_drops:block/plant/1"
+    },
+    "age=1,bulbs=4": {
+      "model": "attained_drops:block/plant/1"
+    },
+    "age=2,bulbs=0": {
+      "model": "attained_drops:block/plant/2"
+    },
+    "age=2,bulbs=1": {
+      "model": "attained_drops:block/plant/2"
+    },
+    "age=2,bulbs=2": {
+      "model": "attained_drops:block/plant/2"
+    },
+    "age=2,bulbs=3": {
+      "model": "attained_drops:block/plant/2"
+    },
+    "age=2,bulbs=4": {
+      "model": "attained_drops:block/plant/2"
+    },
+    "age=3,bulbs=0": {
+      "model": "attained_drops:block/plant/3"
+    },
+    "age=3,bulbs=1": {
+      "model": "attained_drops:block/plant/3"
+    },
+    "age=3,bulbs=2": {
+      "model": "attained_drops:block/plant/3"
+    },
+    "age=3,bulbs=3": {
+      "model": "attained_drops:block/plant/3"
+    },
+    "age=3,bulbs=4": {
+      "model": "attained_drops:block/plant/3"
+    },
+    "age=4,bulbs=0": {
+      "model": "attained_drops:block/plant/4"
+    },
+    "age=4,bulbs=1": {
+      "model": "attained_drops:block/plant/4"
+    },
+    "age=4,bulbs=2": {
+      "model": "attained_drops:block/plant/4"
+    },
+    "age=4,bulbs=3": {
+      "model": "attained_drops:block/plant/4"
+    },
+    "age=4,bulbs=4": {
+      "model": "attained_drops:block/plant/4"
+    },
+    "age=5,bulbs=0": {
+      "model": "attained_drops:block/plant/5"
+    },
+    "age=5,bulbs=1": {
+      "model": "attained_drops:block/plant/5"
+    },
+    "age=5,bulbs=2": {
+      "model": "attained_drops:block/plant/5"
+    },
+    "age=5,bulbs=3": {
+      "model": "attained_drops:block/plant/5"
+    },
+    "age=5,bulbs=4": {
+      "model": "attained_drops:block/plant/5"
+    },
+    "age=6,bulbs=0": {
+      "model": "attained_drops:block/plant/6"
+    },
+    "age=6,bulbs=1": {
+      "model": "attained_drops:block/plant/6"
+    },
+    "age=6,bulbs=2": {
+      "model": "attained_drops:block/plant/6"
+    },
+    "age=6,bulbs=3": {
+      "model": "attained_drops:block/plant/6"
+    },
+    "age=6,bulbs=4": {
+      "model": "attained_drops:block/plant/6"
+    },
+    "age=7,bulbs=0": {
+      "model": "attained_drops:block/plant/7"
+    },
+    "age=7,bulbs=1": {
+      "model": "attained_drops:block/plant/7"
+    },
+    "age=7,bulbs=2": {
+      "model": "attained_drops:block/plant/7"
+    },
+    "age=7,bulbs=3": {
+      "model": "attained_drops:block/plant/7"
+    },
+    "age=7,bulbs=4": {
+      "model": "attained_drops:block/plant/7"
+    }
+  }
+}

@@ -57,7 +57,7 @@ runs {
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+sourceSets.main.resources { srcDir 'src/generated/resources' exclude '.cache' }
 
 repositories {
     mavenCentral()
@@ -114,6 +114,7 @@ dependencies {
 
     // Compile against the WTHIT API without bundling the overlay implementation.
     implementation "curse.maven:wthit-forge-455982:${wthit_version}"
+    implementation "curse.maven:badpackets-615134:${badpackets_version}"
 
     //theoneprobe
     implementation "curse.maven:the-one-probe-245211:${theoneprobe_version}"
@@ -137,7 +138,8 @@ tasks.withType(ProcessResources).configureEach {
         jade_version: jade_version,
         theoneprobe_version: theoneprobe_version,
         wthit_version: wthit_version,
-        placebo_version: placebo_version
+        placebo_version: placebo_version,
+        badpackets_version : badpackets_version
     ]
     
     inputs.properties replaceProperties

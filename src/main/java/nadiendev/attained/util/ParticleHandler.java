@@ -11,14 +11,16 @@ public class ParticleHandler {
 
 	public static void handle(ParticleMessage msg) {
 		BlockPos pos = msg.pos();
-		int type = msg.particleType(); // Cambiado de msg.type() a msg.particleType()
+		int type = msg.particleType();
 		int color = msg.color();
+		
+		Minecraft mc = Minecraft.getInstance();
 		
 		if (type == 0) {
 			int k = 0;
 			while (k < 30) {
 				double j = 0.8D - Mth.clamp(0.5D / ++k, 0D, 0.7D);
-				EndRodParticle p = (EndRodParticle) Minecraft.getInstance().particleEngine.createParticle(
+				EndRodParticle p = (EndRodParticle) mc.particleEngine.createParticle(
 					ParticleTypes.END_ROD, 
 					pos.getX() + 0.5D, 
 					pos.getY() + 5.0D, 
@@ -28,16 +30,16 @@ public class ParticleHandler {
 				if (p != null) {
 					p.setColor(color);
 					p.setFadeColor(color);
-					Minecraft.getInstance().particleEngine.add(p);
+					mc.particleEngine.add(p);
 				}
 			}
 		} else if (type == 1) {
 			int k = 0;
-			RandomSource rand = Minecraft.getInstance().level.random;
+			RandomSource rand = mc.level.random;
 			while (k < 10) {
 				k++;
 				double j = 0.05D;
-				EndRodParticle p = (EndRodParticle) Minecraft.getInstance().particleEngine.createParticle(
+				EndRodParticle p = (EndRodParticle) mc.particleEngine.createParticle(
 					ParticleTypes.END_ROD, 
 					pos.getX() + 0.5D, 
 					pos.getY(), 
@@ -49,15 +51,15 @@ public class ParticleHandler {
 				if (p != null) {
 					p.setColor(color);
 					p.setFadeColor(color);
-					Minecraft.getInstance().particleEngine.add(p);
+					mc.particleEngine.add(p);
 				}
 			}
 		} else if (type == 2) {
 			int k = 0;
-			RandomSource rand = Minecraft.getInstance().level.random;
+			RandomSource rand = mc.level.random;
 			while (k < 30) {
 				double j = 0.5D - 0.01D * k++;
-				EndRodParticle p = (EndRodParticle) Minecraft.getInstance().particleEngine.createParticle(
+				EndRodParticle p = (EndRodParticle) mc.particleEngine.createParticle(
 					ParticleTypes.END_ROD, 
 					pos.getX() + rand.nextDouble(), 
 					pos.getY(), 
@@ -67,7 +69,7 @@ public class ParticleHandler {
 				if (p != null) {
 					p.setColor(color);
 					p.setFadeColor(color);
-					Minecraft.getInstance().particleEngine.add(p);
+					mc.particleEngine.add(p);
 				}
 			}
 		}
